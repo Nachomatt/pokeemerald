@@ -1347,7 +1347,7 @@ static const u8 sHowlDescription[] = _(
 
 static const u8 sDragonClawDescription[] = _(
     "Slashes the foe with sharp\n"
-    "claws.");
+    "claws 2-5 times.");
 
 static const u8 sFrenzyPlantDescription[] = _(
     "Powerful, but leaves the\n"
@@ -1494,6 +1494,18 @@ static const u8 sKingsRansomDescription[] = _(
 static const u8 sHiberNationDescription[] = _(
     "Sleeps deeply for 4 turns,\n"
     "restoring HP and status.");
+static const u8 sFlameBurstDescription[] = _(
+    "Blasts its foes with\n"
+    "a burst of powerful flames.");
+static const u8 sGalvaBlastDescription[] = _(
+    "Short circuits and explodes,\n"
+    "inflicting massive damage.");
+static const u8 sIceShardDescription[] = _(
+    "Flash freezes chunks of ice.\n"
+    "This move always goes first.");
+static const u8 sHardBoiledDescription[] = _(
+    "Raises all abilities while\n"
+    "sacrificing HP.");
 
 // MOVE_NONE is ignored in this table. Make sure to always subtract 1 before getting the right pointer.
 const u8 *const gMoveDescriptionPointers[MOVES_COUNT - 1] =
@@ -1877,6 +1889,10 @@ const u8 *const gMoveDescriptionPointers[MOVES_COUNT - 1] =
     [MOVE_QUEEN_GAMBIT - 1] = sQueenGambitDescription,
     [MOVE_KINGS_RANSOM - 1] = sKingsRansomDescription,
     [MOVE_HIBERNATION - 1] = sHiberNationDescription,
+    [MOVE_FLAME_BURST - 1] = sFlameBurstDescription,
+    [MOVE_GALVABLAST - 1] = sGalvaBlastDescription,
+    [MOVE_ICE_SHARD - 1] = sIceShardDescription,
+    [MOVE_HARD_BOILED - 1] = sHardBoiledDescription,
     
     
     

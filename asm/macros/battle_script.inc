@@ -996,6 +996,12 @@
 	.4byte \ptr
 	.endm
 
+	.macro raiseallstatshalvehp ptr:req
+	.byte B_SCR_OP_RAISEALLSTATSHALVEHP
+	.4byte \ptr
+	.endm
+
+
 	.macro copyfoestats ptr:req
 	.byte B_SCR_OP_COPYFOESTATS
 	.4byte \ptr

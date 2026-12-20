@@ -425,6 +425,7 @@
 #define STRINGID_PKMNSISCHANGINGITSDNA2     425
 #define STRINGID_PKMNFELLFORQUEENSGAMBIT    426
 #define STRINGID_PKMNBEENFOUNDGUILTY        427
+#define STRINGID_PKMNCUTHPRAISEDSTATS       428
 
 
 
@@ -439,7 +440,8 @@
 
 
 
-#define BATTLESTRINGS_COUNT                 428
+
+#define BATTLESTRINGS_COUNT                 429
 
 // This is the string id that gBattleStringsTable starts with.
 // String ids before this (e.g. STRINGID_INTROMSG) are not in the table,

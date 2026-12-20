@@ -10,6 +10,7 @@
 
 static void AnimFireSpiralInward(struct Sprite *);
 static void AnimFireSpread(struct Sprite *);
+static void AnimFireSpreadDouble(struct Sprite *);
 static void AnimFirePlume(struct Sprite *);
 static void AnimLargeFlame(struct Sprite *);
 static void AnimLargeFlame_Step(struct Sprite *);
@@ -82,6 +83,17 @@ const struct SpriteTemplate gFireSpreadSpriteTemplate =
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimFireSpread,
+};
+
+const struct SpriteTemplate gFireSpreadSpriteTemplateDouble =
+{
+    .tileTag = ANIM_TAG_SMALL_EMBER,
+    .paletteTag = ANIM_TAG_SMALL_EMBER,
+    .oam = &gOamData_AffineOff_ObjNormal_32x32,
+    .anims = sAnims_FireSpiralSpread,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimFireSpreadDouble,
 };
 
 static const union AnimCmd sAnim_LargeFlame[] =
@@ -306,6 +318,20 @@ const struct SpriteTemplate gEmberSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = TranslateAnimSpriteToTargetMonLocation,
 };
+
+const struct SpriteTemplate gEmberSpriteTemplateDouble =
+{
+    .tileTag = ANIM_TAG_SMALL_EMBER,
+    .paletteTag = ANIM_TAG_SMALL_EMBER,
+    .oam = &gOamData_AffineOff_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = TranslateAnimSpriteToTargetMonLocationDouble,
+};
+
+
+
 
 const struct SpriteTemplate gEmberFlareSpriteTemplate =
 {
@@ -600,6 +626,22 @@ static void AnimFireSpread(struct Sprite *sprite)
     sprite->callback = TranslateSpriteLinearFixedPoint;
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
 }
+
+static void AnimFireSpreadDouble(struct Sprite *sprite)
+{
+    SetAverageBattlerPositions(gBattleAnimTarget, FALSE, &sprite->x, &sprite->y);
+    SetAnimSpriteInitialXOffset(sprite, gBattleAnimArgs[0]);
+
+    sprite->y += gBattleAnimArgs[1];
+    sprite->data[0] = gBattleAnimArgs[4];
+    sprite->data[1] = gBattleAnimArgs[2];
+    sprite->data[2] = gBattleAnimArgs[3];
+
+    sprite->callback = TranslateSpriteLinearFixedPoint;
+    StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
+}
+
+
 
 static void AnimFirePlume(struct Sprite *sprite)
 {

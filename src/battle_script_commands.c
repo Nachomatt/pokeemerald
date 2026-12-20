@@ -268,6 +268,7 @@ static void Cmd_magnitudedamagecalculation(void);
 static void Cmd_jumpifnopursuitswitchdmg(void);
 static void Cmd_setsunny(void);
 static void Cmd_maxattackhalvehp(void);
+static void Cmd_raiseallstatshalvehp(void);
 static void Cmd_copyfoestats(void);
 static void Cmd_stealfoestats(void);
 static void Cmd_rapidspinfree(void);
@@ -529,6 +530,7 @@ void (*const gBattleScriptingCommandsTable[])(void) =
         [B_SCR_OP_JUMPIFNOPURSUITSWITCHDMG] = Cmd_jumpifnopursuitswitchdmg,               // 0xBA
         [B_SCR_OP_SETSUNNY] = Cmd_setsunny,                                               // 0xBB
         [B_SCR_OP_MAXATTACKHALVEHP] = Cmd_maxattackhalvehp,                               // 0xBC
+        [B_SCR_OP_RAISEALLSTATSHALVEHP] = Cmd_raiseallstatshalvehp,                       // 0xBC
         [B_SCR_OP_COPYFOESTATS] = Cmd_copyfoestats,                                       // 0xBD
         [B_SCR_OP_STEALFOESTATS] = Cmd_stealfoestats,                                       // 0xBD
         [B_SCR_OP_RAPIDSPINFREE] = Cmd_rapidspinfree,                                     // 0xBE
@@ -8888,6 +8890,37 @@ static void Cmd_maxattackhalvehp(void)
     if (gBattleMons[gBattlerAttacker].statStages[STAT_ATK] < MAX_STAT_STAGE && gBattleMons[gBattlerAttacker].hp > halfHp)
     {
         gBattleMons[gBattlerAttacker].statStages[STAT_ATK] = MAX_STAT_STAGE;
+        gBattleMoveDamage = gBattleMons[gBattlerAttacker].maxHP / 2;
+        if (gBattleMoveDamage == 0)
+            gBattleMoveDamage = 1;
+
+        gBattlescriptCurrInstr += 5;
+    }
+    else
+    {
+        gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+    }
+}
+
+static void Cmd_raiseallstatshalvehp(void)
+{
+    u32 halfHp = gBattleMons[gBattlerAttacker].maxHP / 2;
+    s32 i;
+
+    if (!(gBattleMons[gBattlerAttacker].maxHP / 2))
+        halfHp = 1;
+
+    if (gBattleMons[gBattlerAttacker].hp > halfHp)
+    {
+        for (i = 0; i < NUM_BATTLE_STATS; i++)
+        {
+            if(gBattleMons[gBattlerAttacker].statStages[i] != MAX_STAT_STAGE)
+            {
+                gBattleMons[gBattlerAttacker].statStages[i]++;
+            }
+        }
+        gBattleScripting.animArg1 = STAT_ANIM_MULTIPLE_PLUS1;
+        gBattleScripting.animArg2 = 0;
         gBattleMoveDamage = gBattleMons[gBattlerAttacker].maxHP / 2;
         if (gBattleMoveDamage == 0)
             gBattleMoveDamage = 1;

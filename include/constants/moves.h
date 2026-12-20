@@ -381,6 +381,10 @@
 #define MOVE_QUEEN_GAMBIT 377
 #define MOVE_KINGS_RANSOM 378
 #define MOVE_HIBERNATION 379
+#define MOVE_FLAME_BURST 380
+#define MOVE_GALVABLAST 381
+#define MOVE_ICE_SHARD 382
+#define MOVE_HARD_BOILED 383
 
 
 
@@ -396,7 +400,8 @@
 
 
 
-#define MOVES_COUNT 380
+
+#define MOVES_COUNT 384
 
 // Used for checks for moves affected by Disable, Mimic, etc.
 #define MOVE_UNAVAILABLE 0xFFFF

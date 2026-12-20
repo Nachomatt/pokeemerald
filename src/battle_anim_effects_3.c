@@ -901,6 +901,16 @@ const struct SpriteTemplate gSmokeBallEscapeCloudSpriteTemplate =
     .affineAnims = gSmokeBallEscapeCloudAffineAnimTable,
     .callback = AnimSmokeBallEscapeCloud,
 };
+const struct SpriteTemplate gIceShardCloudSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_PINK_CLOUD,
+    .paletteTag = ANIM_TAG_ICE_CRYSTALS,
+    .oam = &gOamData_AffineDouble_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gSmokeBallEscapeCloudAffineAnimTable,
+    .callback = AnimSmokeBallEscapeCloud,
+};
 
 const union AffineAnimCmd gFacadeSquishAffineAnimCmds[] =
 {

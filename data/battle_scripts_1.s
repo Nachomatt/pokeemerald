@@ -242,6 +242,8 @@ gBattleScriptsForMoveEffects::
 	.4byte BattleScript_EffectQueenGambit			 @ EFFECT_QUEEN_GAMBIT
 	.4byte BattleScript_EffectKingsRansom			 @ EFFECT_KINGS_RANSOM
 	.4byte BattleScript_EffectHibernation			 @ EFFECT_HIBERNATION
+	.4byte BattleScript_EffectHardBoiled			 @ EFFECT_HARD_BOILED
+	
 	
 
 BattleScript_EffectHit::
@@ -1962,6 +1964,21 @@ BattleScript_EffectBellyDrum::
 	printstring STRINGID_PKMNCUTHPMAXEDATTACK
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
+
+BattleScript_EffectHardBoiled::
+	attackcanceler
+	attackstring
+	ppreduce
+	raiseallstatshalvehp BattleScript_ButItFailed
+	orword gHitMarker, HITMARKER_IGNORE_SUBSTITUTE
+	attackanimation
+	waitanimation
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER
+	printstring STRINGID_PKMNCUTHPRAISEDSTATS
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
+
 
 BattleScript_EffectPsychUp::
 	attackcanceler
@@ -4647,12 +4664,12 @@ BattleScript_CoalEngineActivates::
 	playanimation BS_ATTACKER B_ANIM_SMOKESCREEN
 	setstatchanger STAT_DEF, 1, FALSE
 	setgraphicalstatchangevalues
-	playanimation BS_TARGET, B_ANIM_STATS_CHANGE, sB_ANIM_ARG1
+	playanimation BS_ATTACKER, B_ANIM_STATS_CHANGE, sB_ANIM_ARG1
 	printstring STRINGID_PKMNBOOSTSDEFWITH
 	waitmessage B_WAIT_TIME_LONG
 	setstatchanger STAT_SPATK, 1, FALSE
 	setgraphicalstatchangevalues
-	playanimation BS_TARGET, B_ANIM_STATS_CHANGE, sB_ANIM_ARG1
+	playanimation BS_ATTACKER, B_ANIM_STATS_CHANGE, sB_ANIM_ARG1
 	printstring STRINGID_PKMNBOOSTSSPATTACKWITH 
 	waitmessage B_WAIT_TIME_LONG
 	end3
