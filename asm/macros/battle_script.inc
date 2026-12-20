@@ -1287,23 +1287,28 @@
 	.endm
 
 	.macro subattackerhpbydmg
-	.byte B_SCR_OP_SUBATTACKERHPBYDMG
+	.byte B_SCR_OP_VARIOUS1
+	.byte B_VARIOUS1_OP_SUBATTACKERHPBYDMG
 	.endm
 
 	.macro removeattackerstatus1
-	.byte B_SCR_OP_REMOVEATTACKERSTATUS1
+	.byte B_SCR_OP_VARIOUS1
+	.byte B_VARIOUS1_OP_REMOVEATTACKERSTATUS1
 	.endm
 
 	.macro finishaction
-	.byte B_SCR_OP_FINISHACTION
+	.byte B_SCR_OP_VARIOUS1
+	.byte B_VARIOUS1_OP_FINISHACTION
 	.endm
 
 	.macro finishturn
-	.byte B_SCR_OP_FINISHTURN
+	.byte B_SCR_OP_VARIOUS1
+	.byte B_VARIOUS1_OP_FINISHTURN
 	.endm
 
 	.macro trainerslideout position:req
-	.byte B_SCR_OP_TRAINERSLIDEOUT
+	.byte B_SCR_OP_VARIOUS1
+	.byte B_VARIOUS1_OP_TRAINERSLIDEOUT
 	.byte \position
 	.endm
 

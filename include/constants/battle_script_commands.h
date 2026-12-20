@@ -258,12 +258,19 @@ enum BattleScriptOpcode
     B_SCR_OP_TRYSETCAUGHTMONDEXFLAGS,
     B_SCR_OP_DISPLAYDEXINFO,
     B_SCR_OP_TRYGIVECAUGHTMONNICK,
-    B_SCR_OP_SUBATTACKERHPBYDMG,
-    B_SCR_OP_REMOVEATTACKERSTATUS1,
-    B_SCR_OP_FINISHACTION,
-    B_SCR_OP_FINISHTURN,
-    B_SCR_OP_TRAINERSLIDEOUT,
+    B_SCR_OP_VARIOUS1,
 };
+
+enum BattleScriptVarious1OpCode
+{
+    B_VARIOUS1_OP_REMOVEATTACKERSTATUS1,
+    B_VARIOUS1_OP_FINISHACTION,
+    B_VARIOUS1_OP_FINISHTURN,
+    B_VARIOUS1_OP_TRAINERSLIDEOUT,
+    B_VARIOUS1_OP_SUBATTACKERHPBYDMG,
+};
+
+
 
 // The following correspond to the struct members of BattleScripting by adding their offset
 #define sPAINSPLIT_HP                (gBattleScripting + 0x00) // painSplitHp

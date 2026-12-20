@@ -335,6 +335,7 @@ static void Cmd_removeattackerstatus1(void);
 static void Cmd_finishaction(void);
 static void Cmd_finishturn(void);
 static void Cmd_trainerslideout(void);
+static void Cmd_various1(void);
 
 void (*const gBattleScriptingCommandsTable[])(void) =
     {
@@ -592,13 +593,18 @@ void (*const gBattleScriptingCommandsTable[])(void) =
         [B_SCR_OP_TRYSETCAUGHTMONDEXFLAGS] = Cmd_trysetcaughtmondexflags,                 // 0xF1
         [B_SCR_OP_DISPLAYDEXINFO] = Cmd_displaydexinfo,                                   // 0xF2
         [B_SCR_OP_TRYGIVECAUGHTMONNICK] = Cmd_trygivecaughtmonnick,                       // 0xF3
-        [B_SCR_OP_SUBATTACKERHPBYDMG] = Cmd_subattackerhpbydmg,                           // 0xF4
-        [B_SCR_OP_REMOVEATTACKERSTATUS1] = Cmd_removeattackerstatus1,                     // 0xF5
-        [B_SCR_OP_FINISHACTION] = Cmd_finishaction,                                       // 0xF6
-        [B_SCR_OP_FINISHTURN] = Cmd_finishturn,                                           // 0xF7
-        [B_SCR_OP_TRAINERSLIDEOUT] = Cmd_trainerslideout                                  // 0xF8
+        [B_SCR_OP_VARIOUS1] = Cmd_various1,                                               // 0xF3
+
 };
 
+void (*const gBattleScriptingCommandsTable1[])(void) =
+    {
+        [B_VARIOUS1_OP_SUBATTACKERHPBYDMG] = Cmd_subattackerhpbydmg,                           // 0xF4
+        [B_VARIOUS1_OP_REMOVEATTACKERSTATUS1] = Cmd_removeattackerstatus1,                     // 0xF5
+        [B_VARIOUS1_OP_FINISHACTION] = Cmd_finishaction,                                       // 0xF6
+        [B_VARIOUS1_OP_FINISHTURN] = Cmd_finishturn,                                           // 0xF7
+        [B_VARIOUS1_OP_TRAINERSLIDEOUT] = Cmd_trainerslideout                                  // 0xF8
+    };
 struct StatFractions
 {
     u8 dividend;
@@ -1803,6 +1809,12 @@ static void Cmd_adjustnormaldamage(void)
         }
     }
     gBattlescriptCurrInstr++;
+}
+
+static void Cmd_various1(void)
+{
+    gBattlescriptCurrInstr++;
+    gBattleScriptingCommandsTable1[*gBattlescriptCurrInstr]();
 }
 
 // The same as adjustnormaldamage except it doesn't check for false swipe move effect.
@@ -8904,24 +8916,24 @@ static void Cmd_maxattackhalvehp(void)
 
 static void Cmd_raiseallstatshalvehp(void)
 {
-    u32 halfHp = gBattleMons[gBattlerAttacker].maxHP / 2;
     s32 i;
 
-    if (!(gBattleMons[gBattlerAttacker].maxHP / 2))
-        halfHp = 1;
+    u32 hp = gBattleMons[gBattlerAttacker].maxHP / 4;
 
-    if (gBattleMons[gBattlerAttacker].hp > halfHp)
+    if (gBattleMons[gBattlerAttacker].maxHP / 4 == 0)
+        hp = 1;
+
+
+    if (gBattleMons[gBattlerAttacker].hp > hp)
     {
-        for (i = 0; i < NUM_BATTLE_STATS; i++)
+        for (i = 0; i < NUM_STATS; i++)
         {
             if(gBattleMons[gBattlerAttacker].statStages[i] != MAX_STAT_STAGE)
             {
                 gBattleMons[gBattlerAttacker].statStages[i]++;
             }
         }
-        gBattleScripting.animArg1 = STAT_ANIM_MULTIPLE_PLUS1;
-        gBattleScripting.animArg2 = 0;
-        gBattleMoveDamage = gBattleMons[gBattlerAttacker].maxHP / 2;
+        gBattleMoveDamage = gBattleMons[gBattlerAttacker].maxHP / 4;
         if (gBattleMoveDamage == 0)
             gBattleMoveDamage = 1;
 

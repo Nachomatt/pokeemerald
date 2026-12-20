@@ -4308,7 +4308,7 @@ static const u16 sMightyenaLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_SHADOW_BALL), //Make Elemental Fang moves?
     LEVEL_UP_MOVE( 1, MOVE_EXTRASENSORY),
     LEVEL_UP_MOVE( 1, MOVE_SLACK_OFF),
-    LEVEL_UP_MOVE( 1, MOVE_BEAT_UP), //Change to Maul, dark type multi hit move
+    LEVEL_UP_MOVE( 1, MOVE_MAUL), //Change to Maul, dark type multi hit move
     LEVEL_UP_MOVE( 9, MOVE_BITE),
     LEVEL_UP_MOVE(13, MOVE_TAUNT),
     LEVEL_UP_MOVE(17, MOVE_POISON_FANG),
@@ -4326,8 +4326,8 @@ static const u16 sMightyenaLevelUpLearnset[] = {
 static const u16 sZigzagoonLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP),
-    LEVEL_UP_MOVE(9, MOVE_HARD_BOILED),
-    LEVEL_UP_MOVE(10, MOVE_GALVABLAST),
+    LEVEL_UP_MOVE(9, MOVE_ICE_SHARD),
+    LEVEL_UP_MOVE(10, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE(14, MOVE_PIN_MISSILE),
     LEVEL_UP_MOVE(19, MOVE_DIG),
     LEVEL_UP_MOVE(24, MOVE_AGILITY),
@@ -4341,7 +4341,7 @@ static const u16 sZigzagoonLevelUpLearnset[] = {
 
 static const u16 sLinooneLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_SHADOW_BALL),
-    LEVEL_UP_MOVE(1, MOVE_BUBBLE), //Make Bubble into Aqua Jet
+    LEVEL_UP_MOVE(0, MOVE_AQUA_JET), //Make Bubble into Aqua Jet
     LEVEL_UP_MOVE(1, MOVE_THUNDERBOLT),
     LEVEL_UP_MOVE(1, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE(5, MOVE_WATER_GUN),
