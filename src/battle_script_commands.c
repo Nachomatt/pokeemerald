@@ -603,7 +603,7 @@ void (*const gBattleScriptingCommandsTable1[])(void) =
         [B_VARIOUS1_OP_REMOVEATTACKERSTATUS1] = Cmd_removeattackerstatus1,                     // 0xF5
         [B_VARIOUS1_OP_FINISHACTION] = Cmd_finishaction,                                       // 0xF6
         [B_VARIOUS1_OP_FINISHTURN] = Cmd_finishturn,                                           // 0xF7
-        [B_VARIOUS1_OP_TRAINERSLIDEOUT] = Cmd_trainerslideout                                  // 0xF8
+        [B_VARIOUS1_OP_TRAINERSLIDEOUT] = Cmd_trainerslideout,                                 // 0xF8
     };
 struct StatFractions
 {
@@ -8629,7 +8629,7 @@ static void Cmd_trysetperishsong(void)
 
     for (i = 0; i < gBattlersCount; i++)
     {
-        if (gStatuses3[i] & STATUS3_PERISH_SONG || gBattleMons[i].ability == ABILITY_SOUNDPROOF)
+        if (gStatuses3[i] & STATUS3_PERISH_SONG || gBattleMons[i].ability == ABILITY_SOUNDPROOF || gBattleMons[i].ability == ABILITY_DOOMSAYER)
         {
             notAffectedCount++;
         }
@@ -9138,13 +9138,26 @@ static void Cmd_trysetfutureattack(void)
         gSideStatuses[GET_BATTLER_SIDE(gBattlerTarget)] |= SIDE_STATUS_FUTUREATTACK;
         gWishFutureKnock.futureSightMove[gBattlerTarget] = gCurrentMove;
         gWishFutureKnock.futureSightAttacker[gBattlerTarget] = gBattlerAttacker;
-        gWishFutureKnock.futureSightCounter[gBattlerTarget] = 3;
+
+        if(gBattleMons[gBattlerAttacker].ability == ABILITY_DOOMSAYER)
+        {
+            gWishFutureKnock.futureSightCounter[gBattlerTarget] = 2;
+        }
+        else
+        {
+            gWishFutureKnock.futureSightCounter[gBattlerTarget] = 3;
+        }
         gWishFutureKnock.futureSightDmg[gBattlerTarget] = CalculateBaseDamage(&gBattleMons[gBattlerAttacker], &gBattleMons[gBattlerTarget], gCurrentMove,
                                                                               gSideStatuses[GET_BATTLER_SIDE(gBattlerTarget)], 0,
                                                                               0, gBattlerAttacker, gBattlerTarget);
 
         if (gProtectStructs[gBattlerAttacker].helpingHand)
             gWishFutureKnock.futureSightDmg[gBattlerTarget] = gWishFutureKnock.futureSightDmg[gBattlerTarget] * 15 / 10;
+
+        if (gBattleMons[gBattlerAttacker].ability == ABILITY_DOOMSAYER)
+            gWishFutureKnock.futureSightDmg[gBattlerTarget] = gWishFutureKnock.futureSightDmg[gBattlerTarget] * 13 / 10;
+
+
 
         if (gCurrentMove == MOVE_DOOM_DESIRE)
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_DOOM_DESIRE;
@@ -9154,6 +9167,8 @@ static void Cmd_trysetfutureattack(void)
         gBattlescriptCurrInstr += 5;
     }
 }
+
+
 
 static void Cmd_trydobeatup(void)
 {

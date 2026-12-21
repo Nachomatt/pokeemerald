@@ -186,12 +186,12 @@ static const u8 sRoarDescription[] = _(
     "the battle.");
 
 static const u8 sSingDescription[] = _(
-    "A soothing song lulls the\n"
-    "foe into a deep slumber.");
+    "A soothing song lulls\n"
+    "everyone into a slumber.");
 
 static const u8 sSupersonicDescription[] = _(
     "Emits bizarre sound waves\n"
-    "that may confuse the foe.");
+    "that may confuse the foes.");
 
 static const u8 sSonicBoomDescription[] = _(
     "Launches shock waves that\n"
@@ -250,8 +250,8 @@ static const u8 sAuroraBeamDescription[] = _(
     "beam that may lower ATTACK.");
 
 static const u8 sHyperBeamDescription[] = _(
-    "Powerful, but leaves the\n"
-    "user immobile the next turn.");
+    "A life-risking attack that\n"
+    "fires the ultimate beam.");
 
 static const u8 sPeckDescription[] = _(
     "Attacks the foe with a\n"
@@ -307,11 +307,11 @@ static const u8 sSolarBeamDescription[] = _(
 
 static const u8 sPoisonPowderDescription[] = _(
     "Scatters a toxic powder\n"
-    "that may poison the foe.");
+    "that may poison the foes.");
 
 static const u8 sStunSporeDescription[] = _(
     "Scatters a powder that may\n"
-    "paralyze the foe.");
+    "paralyze the foes.");
 
 static const u8 sSleepPowderDescription[] = _(
     "Scatters a powder that may\n"
@@ -467,7 +467,7 @@ static const u8 sFocusEnergyDescription[] = _(
 
 static const u8 sBideDescription[] = _(
     "Endures attack for 2\n"
-    "turns to retaliate double.");
+    "turns to retaliate triple.");
 
 static const u8 sMetronomeDescription[] = _(
     "Waggles a finger to use any\n"
@@ -1122,7 +1122,7 @@ static const u8 sBrickBreakDescription[] = _(
     "REFLECT and causes damage.");
 
 static const u8 sYawnDescription[] = _(
-    "Lulls everyone into yawning,\n"
+    "Lulls foes into yawning,\n"
     "then sleeping next turn.");
 
 static const u8 sKnockOffDescription[] = _(
@@ -1226,12 +1226,12 @@ static const u8 sCrushClawDescription[] = _(
     "claws. May lower DEFENSE.");
 
 static const u8 sBlastBurnDescription[] = _(
-    "Powerful, but leaves the\n"
-    "user immobile the next turn.");
+    "A life-risking attack that\n"
+    "scorches the foe ablaze.");
 
 static const u8 sHydroCannonDescription[] = _(
-    "Powerful, but leaves the\n"
-    "user immobile the next turn.");
+    "A life-risking attack that\n"
+    "bombards the foe with water.");
 
 static const u8 sMeteorMashDescription[] = _(
     "Fires a meteor-like punch.\n"
@@ -1278,7 +1278,7 @@ static const u8 sMetalSoundDescription[] = _(
     "that sharply lowers SP. DEF.");
 
 static const u8 sGrassWhistleDescription[] = _(
-    "Lulls the foe into sleep\n"
+    "Lulls the foes into sleep\n"
     "with a pleasant melody.");
 
 static const u8 sTickleDescription[] = _(
@@ -1350,8 +1350,8 @@ static const u8 sDragonClawDescription[] = _(
     "claws 2-5 times.");
 
 static const u8 sFrenzyPlantDescription[] = _(
-    "Powerful, but leaves the\n"
-    "user immobile the next turn.");
+    "A life-risking attack that\n"
+    "twists the foe with vines.");
 
 static const u8 sBulkUpDescription[] = _(
     "Bulks up the body to boost\n"
@@ -1424,6 +1424,7 @@ static const u8 sAquaJetDescription[] = _(
 static const u8 sBulletPunchDescription[] = _(
     "Strikes as fast as a bullet.\n"
     "it is sure to strike first");
+
 static const u8 sDracoMeteorDescription[] = _(
     "Bursts open the heavens,\n"
     "but sharply lowers SP. ATK.");
@@ -1436,7 +1437,7 @@ static const u8 sThunderStormDescription[] = _(
     "may paralyze opponents.");
 static const u8 sAvalancheDescription[] = _(
     "Makes it rain icy rocks,\n"
-    "the user moves last.");
+    "stronger if hit this turn.");
 static const u8 sGrimReaperDescription[] = _(
     "Drains the targets life force.\n"
     "Restores half of the damage.");
@@ -1468,8 +1469,8 @@ static const u8 sDamnationDescription[] = _(
     "Damns the target to the.\n"
     "underworld. May burn the foe.");
 static const u8 sIntoxicateDescription[] = _(
-    "Addicting toxics are hurled at\n"
-    "the foe. May badly poison.");
+    "Addicting toxics are hurled\n"
+    "at the foe. May badly poison.");
 static const u8 sCosmicCrashDescription[] = _(
     "A life risking tackle, hitting\n"
     "the foe with cosmic strength.");

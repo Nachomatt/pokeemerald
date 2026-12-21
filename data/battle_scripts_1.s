@@ -243,6 +243,7 @@ gBattleScriptsForMoveEffects::
 	.4byte BattleScript_EffectKingsRansom			 @ EFFECT_KINGS_RANSOM
 	.4byte BattleScript_EffectHibernation			 @ EFFECT_HIBERNATION
 	.4byte BattleScript_EffectHardBoiled			 @ EFFECT_HARD_BOILED
+	.4byte BattleScript_EffectSing			 		 @ EFFECT_SING
 	
 	
 
@@ -2714,6 +2715,7 @@ BattleScript_PrintAbilityMadeIneffective::
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
 
+
 BattleScript_EffectKnockOff::
 	setmoveeffect MOVE_EFFECT_KNOCK_OFF
 	goto BattleScript_EffectHit
@@ -2825,6 +2827,8 @@ BattleScript_TeeterDanceLoop::
 	setmoveeffect MOVE_EFFECT_CONFUSION
 	jumpifbyteequal gBattlerAttacker, gBattlerTarget, BattleScript_TeeterDanceLoopIncrement
 	jumpifability BS_TARGET, ABILITY_OWN_TEMPO, BattleScript_TeeterDanceOwnTempoPrevents
+	jumpifability BS_TARGET, ABILITY_IRON_BODY, BattleScript_TeeterDanceOwnTempoPrevents
+	jumpifability BS_TARGET, ABILITY_DRAGONBLOOD, BattleScript_TeeterDanceOwnTempoPrevents
 	jumpifability BS_TARGET, ABILITY_OBLIVIOUS, BattleScript_TeeterDanceOwnTempoPrevents
 	jumpifstatus2 BS_TARGET, STATUS2_SUBSTITUTE, BattleScript_TeeterDanceSubstitutePrevents
 	jumpifstatus2 BS_TARGET, STATUS2_CONFUSION, BattleScript_TeeterDanceAlreadyConfused
@@ -2872,6 +2876,71 @@ BattleScript_TeeterDanceMissed::
 	resultmessage
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_TeeterDanceDoMoveEndIncrement
+
+BattleScript_EffectSing::
+	attackcanceler
+	attackstring
+	ppreduce
+	setbyte gBattlerTarget, 0
+BattleScript_SingLoop::
+	movevaluescleanup
+	setmoveeffect MOVE_EFFECT_SLEEP
+	jumpifbyteequal gBattlerAttacker, gBattlerTarget, BattleScript_SingLoopIncrement
+	jumpifability BS_TARGET, ABILITY_VITAL_SPIRIT, BattleScript_SingAbilityPrevents
+	jumpifability BS_TARGET, ABILITY_INSOMNIA, BattleScript_SingAbilityPrevents
+	jumpifability BS_TARGET, ABILITY_IRON_BODY, BattleScript_SingAbilityPrevents
+	jumpifability BS_TARGET, ABILITY_DRAGONBLOOD, BattleScript_SingAbilityPrevents
+	jumpifstatus2 BS_TARGET, STATUS2_SUBSTITUTE, BattleScript_SingSubstitutePrevents
+	jumpifstatus BS_TARGET, STATUS1_ANY, BattleScript_SingAlreadyStatused
+	jumpifhasnohp BS_TARGET, BattleScript_SingLoopIncrement
+	accuracycheck BattleScript_SingMissed, ACC_CURR_MOVE
+	jumpifsideaffecting BS_TARGET, SIDE_STATUS_SAFEGUARD, BattleScript_SingSafeguardProtected
+	attackanimation
+	waitanimation
+	seteffectprimary
+	resultmessage
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_SingDoMoveEndIncrement::
+	moveendto MOVEEND_NEXT_TARGET
+BattleScript_SingLoopIncrement::
+	addbyte gBattlerTarget, 1
+	jumpifbytenotequal gBattlerTarget, gBattlersCount, BattleScript_SingLoop
+	end
+
+BattleScript_SingAbilityPrevents::
+	copybyte sBATTLER, sBATTLER_WITH_ABILITY
+	pause B_WAIT_TIME_SHORT
+	printstring STRINGID_PKMNSXMADEITINEFFECTIVE
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_SingDoMoveEndIncrement
+
+
+BattleScript_SingSafeguardProtected::
+	pause B_WAIT_TIME_SHORT
+	printstring STRINGID_PKMNUSEDSAFEGUARD
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_SingDoMoveEndIncrement
+
+BattleScript_SingSubstitutePrevents::
+	pause B_WAIT_TIME_SHORT
+	printstring STRINGID_BUTITFAILED
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_SingDoMoveEndIncrement
+
+BattleScript_SingMissed::
+	resultmessage
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_SingDoMoveEndIncrement
+
+ BattleScript_SingAlreadyStatused::
+	pause B_WAIT_TIME_SHORT
+	printstring STRINGID_BUTITFAILED
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_SingDoMoveEndIncrement
+
+
+
+
 
 BattleScript_EffectMudSport::
 BattleScript_EffectWaterSport::

@@ -137,6 +137,7 @@ static const u8 sEonGliderDescription[] = _("Ups with EON GLIDER.");
 static const u8 sStormCallerDescription[] = _("Summons rain. Ups ELECTR.");
 static const u8 sTerraKingDescription[] = _("Summons sun. ups GRASS.");
 static const u8 sRoyalRestDescription[] = _("Snoozes around ROYALS.");
+static const u8 sDoomSayerDescription[] = _("Foresees disasters.");
 
 
 
@@ -283,6 +284,7 @@ const u8 gAbilityNames[ABILITIES_COUNT][ABILITY_NAME_LENGTH + 1] =
     [ABILITY_EON_GLIDER] = _("EON GLIDER"),
     [ABILITY_TERRA_KING] = _("TERRA KING"),
     [ABILITY_STORMCALLER] = _("STORMCALLER"),
+    [ABILITY_DOOMSAYER] = _("DOOMSAYER"),
     // [ABILITY_TRICKSTER] = _("TRICKSTER"),
 
 };
@@ -428,4 +430,5 @@ const u8 *const gAbilityDescriptionPointers[ABILITIES_COUNT] =
     [ABILITY_EON_GLIDER] = sEonGliderDescription,
     [ABILITY_STORMCALLER] = sStormCallerDescription,
     [ABILITY_TERRA_KING] = sTerraKingDescription,
+    [ABILITY_DOOMSAYER] = sDoomSayerDescription,
 };
