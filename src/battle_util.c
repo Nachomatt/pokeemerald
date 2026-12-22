@@ -4143,8 +4143,11 @@ u8 ItemBattleEffects(u8 caseID, u8 battler, bool8 moveTurn)
             case HOLD_EFFECT_SP_DEFENSE_UP:
                 TRY_EAT_STAT_UP_BERRY(STAT_SPDEF);
                 break;
+            case HOLD_EFFECT_ACCURACY_UP:
+                TRY_EAT_STAT_UP_BERRY(STAT_ACC);
+                break;
             case HOLD_EFFECT_CRITICAL_UP:
-                if (gBattleMons[battler].hp <= gBattleMons[battler].maxHP / battlerHoldEffectParam && !moveTurn && !(gBattleMons[battler].status2 & STATUS2_FOCUS_ENERGY))
+                if (!(gBattleMons[battler].status2 & STATUS2_FOCUS_ENERGY))
                 {
                     gBattleMons[battler].status2 |= STATUS2_FOCUS_ENERGY;
                     BattleScriptExecute(BattleScript_BerryFocusEnergyEnd2);
@@ -4152,7 +4155,7 @@ u8 ItemBattleEffects(u8 caseID, u8 battler, bool8 moveTurn)
                 }
                 break;
             case HOLD_EFFECT_RANDOM_STAT_UP:
-                if (!moveTurn && gBattleMons[battler].hp <= gBattleMons[battler].maxHP / battlerHoldEffectParam)
+                if (gBattleMons[battler].hp <= gBattleMons[battler].maxHP / 2)
                 {
                     for (i = 0; i < NUM_STATS - 1; i++)
                     {

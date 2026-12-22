@@ -583,9 +583,9 @@ static const u8 sBlukBerryDesc[] = _(
     "to grow BLUK.");
 
 static const u8 sNanabBerryDesc[] = _(
-    "{POKEBLOCK} ingredient.\n"
-    "Plant in loamy soil\n"
-    "to grow NANAB.");
+    "A hold item that\n"
+    "raises ACCURACY\n"
+    "when sent out.");
 
 static const u8 sWepearBerryDesc[] = _(
     "{POKEBLOCK} ingredient.\n"
@@ -674,33 +674,33 @@ static const u8 sBelueBerryDesc[] = _(
 
 static const u8 sLiechiBerryDesc[] = _(
     "A hold item that\n"
-    "raises ATTACK in\n"
-    "a pinch.");
+    "raises ATTACK\n"
+    "when sent out.");
 
 static const u8 sGanlonBerryDesc[] = _(
     "A hold item that\n"
-    "raises DEFENSE in\n"
-    "a pinch.");
+    "raises DEFENSE\n"
+    "when sent out.");
 
 static const u8 sSalacBerryDesc[] = _(
     "A hold item that\n"
-    "raises SPEED in\n"
-    "a pinch.");
+    "raises SPEED\n"
+    "when sent out.");
 
 static const u8 sPetayaBerryDesc[] = _(
     "A hold item that\n"
-    "raises SP. ATK in\n"
-    "a pinch.");
+    "raises SP. ATK\n"
+    "when sent out.");
 
 static const u8 sApicotBerryDesc[] = _(
     "A hold item that\n"
-    "raises SP. DEF in\n"
-    "a pinch.");
+    "raises SP. DEF\n"
+    "when sent out.");
 
 static const u8 sLansatBerryDesc[] = _(
     "A hold item that\n"
-    "ups the critical-\n"
-    "hit rate in a pinch.");
+    "ups the crit-rate-\n"
+    "when sent out.");
 
 static const u8 sStarfBerryDesc[] = _(
     "A hold item that\n"

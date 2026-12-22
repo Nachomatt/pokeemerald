@@ -69,5 +69,6 @@
 #define HOLD_EFFECT_THICK_CLUB     65
 #define HOLD_EFFECT_STICK          66
 #define HOLD_EFFECT_LIGHT_CLAY     67
+#define HOLD_EFFECT_ACCURACY_UP    68
 
 #endif // GUARD_HOLD_EFFECTS_H
